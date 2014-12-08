@@ -1,1 +1,0 @@
-Welcome to the wiki for the Islandora GIS Interest Group.  Within this wiki, one shall find all documentation relating to the ongoing development of an Islandora solution scoped for the management of geospatial data sets within the Islandora ecosystem.
