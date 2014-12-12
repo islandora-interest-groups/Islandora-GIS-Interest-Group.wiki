@@ -1,6 +1,6 @@
 * [Islandora GIS Interest Group](/LafayetteCollegeLibraries/Islandora-GIS-Interest-Group/wiki)
   * [User Stories](User-Stories)
-  * Design Specifications(Design-Specifications)
+  * [Design Specifications](Design-Specifications)
     * GeoServer Installation and Configuration
     * Islandora GIS Solution Pack
 * [Establishing Islandora Interest Groups](http://islandora.ca/content/establishing-islandora-interest-groups)
