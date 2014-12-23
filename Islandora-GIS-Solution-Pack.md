@@ -24,13 +24,25 @@ These provide one with a command-line interface through which one can generate G
 
 ##### topojson
 
-While the current release of OpenLayers integrated by the Drupal community does not provide any support for the parsing of TopoJSON Objects, the topojson package offered by the Node.js Package Manager (npm) provides for one the ability to derive from Shapefiles GeoJSON Objects with more granular control over the quality of the GeoJSON Object being generated (in our case, it was necessary to simply and quantize geospatial vector data sets using certain parameters; if this were overlooked, the data served from Datastreams into the OpenLayers JavaScript widget introduced significant performance issues for the client's browser).
+While the current release of OpenLayers integrated by the Drupal community does not provide any support for the parsing of TopoJSON Objects, the topojson package offered by the Node.js Package Manager (npm) provides for one the ability to derive from Shapefiles GeoJSON Objects with more granular control over the quality of the GeoJSON Object being generated (in our case, it was necessary to simply and quantize geospatial vector data sets using certain parameters; if this were overlooked, the data served from Datastreams into the OpenLayers JavaScript library introduced significant performance issues for the client's browser).
 
 Ideally, once OpenLayers 3 has been successfully integrated into the Drupal Modules exposing the OpenLayers functionality to the Drupal API's, generating only TopoJSON Objects should deprecate any legacy support for GeoJSON Objects (as they are much smaller in size).
 
-### FGDC Transformation (using a component of the GeoHydra Project)
+### FGDC Transformation
+
+#### GeoHydra
+
+Much praise and gratitude is warranted for the contributors within the GeoHydra project, as this has yielded for a XSL Stylesheet which can transform FGDC metadata Documents (compliant with the ISO 19139 standard) into MODS Documents.  Paired with field definitions also provided by the Solr schema Document provided by the GeoHydra project, these resources are ideal for providing a solution for geospatial discovery for Islandora Objects.
 
 ### Islandora integration
+
+#### OpenLayers
+
+The [Drupal OpenLayers Module](https://drupal.org/project/openlayers) provides for one the essential functionality (and, to a more limited extent, hooks) needed in order to serve Datastream content directly to the OpenLayers JavaScript API as either a base map or a layer.  Unfortunately, not many of the options have been abstracted and structured for integration with any Drupal administrative menus.  This would likely present a number of feature or improvement requests for the existing islandora_gis Module code base.
+
+##### Symbolization Functionality within OpenLayers
+
+More complex issues arise given that at least one use case involving the need to pass symbolization logic (implemented using closures within JavaScript) to the OpenLayers API which, obviously, could be captured and structured using Drupal administrative menus.  As such, a larger exchange with the Drupal community maintaining the openlayers Module will likely need to be undertaken in order provide some means through which to provide the necessary closures for symbolizing geospatial features.
 
 ## Islandora GIS GeoServer Module (islandora_gis_geoserver)
 
