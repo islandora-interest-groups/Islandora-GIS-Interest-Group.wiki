@@ -47,3 +47,14 @@ More complex issues arise given that at least one use case involving the need to
 ## Islandora GIS GeoServer Module (islandora_gis_geoserver)
 
 ### Cartaro and GeoServer integration
+
+While the core Modules developed by the Cartaro project (most significantly, the [Drupal GeoServer Module](https://drupal.org/project/geoserver)) are integrated in order to interface with the GeoServer web service for the drafting and publishing of web Content Nodes as geospatial features, the GeoServer RESTful consumer is used in favor of straightforward cURL requests in order to transmit Datastream content to the RESTful endpoint for the management, access, and discovery of Esri Shapefiles as vector data sets and GeoTIFF's (i. e. georeferenced images in the TIFF managed within Islandora Large Image Objects) using the GeoServer WMS and WFS features.
+
+#### Linking Fedora Commons Objects to GeoServer Resources
+
+##### Web Coverages (e. g. Geospatial Raster Data Sets)
+
+From within the RELS-EXT Datastream, a RDF triple using the fedora-rels-ext:hasDependent predicate specifies the URL of a given web coverage as an object for any given Islandora Shapefile Object.  As such, Islandora Shapefiles can, then, specify one or many raster layers for the OpenLayers visualization interface (which is used to render either the KML or GeoJSON datastream).
+
+##### Web Features (i. e. Geospatial Vector Data Sets)
+
