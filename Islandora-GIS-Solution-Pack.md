@@ -56,5 +56,22 @@ While the core Modules developed by the Cartaro project (most significantly, the
 
 From within the RELS-EXT Datastream, a RDF triple using the fedora-rels-ext:hasDependent predicate specifies the URL of a given web coverage as an object for any given Islandora Shapefile Object.  As such, Islandora Shapefiles can, then, specify one or many raster layers for the OpenLayers visualization interface (which is used to render either the KML or GeoJSON datastream).
 
+Certainly a less generic predicate is preferable to fedora-rels-ext:hasDependent.  It would be ideal to open this discussion to the larger community.
+
 ##### Web Features (i. e. Geospatial Vector Data Sets)
 
+###### Capturing the Maximum Extent
+
+Currently, the bounding box for the maximum extent of any given coverage or feature is structured within the value stored within a dc:coverage element.  This is currently structured using a format similar to the DCMI point specification:
+
+> xmin=[XMIN]; ymin=[YMIN]; xmax=[XMAX]; ymax=[YMAX];
+
+###### Linking to WFS Entities
+
+As feature ID's can be resolved from within the vector data set within the GeoServer (but, not directly within the Datastream itself), these can be resolved to unique URL's.  These unique URL's (which, it should be noted, are not necessarily persistent), are structured as values for the dc:relation element:
+
+> [GEOSERVER_HOST]/[GEOSERVER_WORKSPACE]/wfs?request=GetFeature&featureID=[ISLANDORA_OBJECT_PID].[FEATURE_ID]
+
+This provides one with the ability to provide event handling functionality specifically for elements within vector data sets for OpenLayers (e. g. for one of the two Lafayette College Libraries projects, the end-user can select individual features which, in turn, resolve to an Islandora Object and render a thumbnail and select Dublin Core elements).
+
+Additionally, this also ensures that requests are directed to the GeoServer WFS and WMS endpoints rather than Fedora Commons directly.
