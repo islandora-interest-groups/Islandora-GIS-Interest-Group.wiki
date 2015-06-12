@@ -1,5 +1,5 @@
 * [Islandora GIS Interest Group](/LafayetteCollegeLibraries/Islandora-GIS-Interest-Group/wiki)
-  * [User Stories](User-Stories)
+  * [Use Cases](Use-Cases)
   * [Design Specifications](Design-Specifications)
     * [GeoServer Installation and Configuration](GeoServer)
     * [Islandora GIS Solution Pack](Islandora-GIS-Solution-Pack)
